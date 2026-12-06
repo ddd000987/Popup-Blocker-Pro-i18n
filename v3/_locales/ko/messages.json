@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "규칙 및 프로토콜"
+  },
+  "options_list_placeholder": {
+    "message": "예: example.com"
+  },
+  "options_list_add": {
+    "message": "추가"
+  },
+  "options_list_filter": {
+    "message": "필터..."
+  },
+  "options_list_sort": {
+    "message": "정렬 순서"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "아직 호스트 이름이 없습니다."
+  },
+  "options_list_no_match": {
+    "message": "일치하는 호스트 이름이 없습니다."
+  },
+  "options_list_remove": {
+    "message": "제거"
+  },
+  "options_list_error_empty": {
+    "message": "호스트 이름을 입력하세요."
+  },
+  "options_list_error_invalid": {
+    "message": "유효하지 않은 호스트 이름입니다."
+  },
+  "options_list_error_duplicate": {
+    "message": "이 호스트 이름은 이미 목록에 있습니다."
   }
 }

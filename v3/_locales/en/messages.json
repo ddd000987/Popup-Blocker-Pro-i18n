@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "Rules and protocols"
+  },
+  "options_list_placeholder": {
+    "message": "e.g. example.com"
+  },
+  "options_list_add": {
+    "message": "Add"
+  },
+  "options_list_filter": {
+    "message": "Filter..."
+  },
+  "options_list_sort": {
+    "message": "Sort order"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "No hostnames yet."
+  },
+  "options_list_no_match": {
+    "message": "No matching hostnames."
+  },
+  "options_list_remove": {
+    "message": "Remove"
+  },
+  "options_list_error_empty": {
+    "message": "Please enter a hostname."
+  },
+  "options_list_error_invalid": {
+    "message": "Invalid hostname."
+  },
+  "options_list_error_duplicate": {
+    "message": "This hostname is already in the list."
   }
 }

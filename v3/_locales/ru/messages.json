@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "Правила и протоколы"
+  },
+  "options_list_placeholder": {
+    "message": "например, example.com"
+  },
+  "options_list_add": {
+    "message": "Добавить"
+  },
+  "options_list_filter": {
+    "message": "Фильтр..."
+  },
+  "options_list_sort": {
+    "message": "Порядок сортировки"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "Имён хостов пока нет."
+  },
+  "options_list_no_match": {
+    "message": "Подходящих имён хостов нет."
+  },
+  "options_list_remove": {
+    "message": "Удалить"
+  },
+  "options_list_error_empty": {
+    "message": "Введите имя хоста."
+  },
+  "options_list_error_invalid": {
+    "message": "Недопустимое имя хоста."
+  },
+  "options_list_error_duplicate": {
+    "message": "Это имя хоста уже есть в списке."
   }
 }

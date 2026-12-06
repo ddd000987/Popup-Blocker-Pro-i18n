@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "ルールとプロトコル"
+  },
+  "options_list_placeholder": {
+    "message": "例：example.com"
+  },
+  "options_list_add": {
+    "message": "追加"
+  },
+  "options_list_filter": {
+    "message": "絞り込み..."
+  },
+  "options_list_sort": {
+    "message": "並び順"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "ホスト名はまだありません。"
+  },
+  "options_list_no_match": {
+    "message": "一致するホスト名がありません。"
+  },
+  "options_list_remove": {
+    "message": "削除"
+  },
+  "options_list_error_empty": {
+    "message": "ホスト名を入力してください。"
+  },
+  "options_list_error_invalid": {
+    "message": "無効なホスト名です。"
+  },
+  "options_list_error_duplicate": {
+    "message": "このホスト名はすでにリストにあります。"
   }
 }

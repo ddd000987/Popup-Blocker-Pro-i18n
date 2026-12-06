@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "القواعد والبروتوكولات"
+  },
+  "options_list_placeholder": {
+    "message": "مثال: example.com"
+  },
+  "options_list_add": {
+    "message": "إضافة"
+  },
+  "options_list_filter": {
+    "message": "تصفية..."
+  },
+  "options_list_sort": {
+    "message": "ترتيب الفرز"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "لا توجد أسماء مضيفين بعد."
+  },
+  "options_list_no_match": {
+    "message": "لا توجد أسماء مضيفين مطابقة."
+  },
+  "options_list_remove": {
+    "message": "إزالة"
+  },
+  "options_list_error_empty": {
+    "message": "يرجى إدخال اسم مضيف."
+  },
+  "options_list_error_invalid": {
+    "message": "اسم مضيف غير صالح."
+  },
+  "options_list_error_duplicate": {
+    "message": "اسم المضيف هذا موجود بالفعل في القائمة."
   }
 }

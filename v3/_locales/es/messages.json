@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "Reglas y protocolos"
+  },
+  "options_list_placeholder": {
+    "message": "ej.: example.com"
+  },
+  "options_list_add": {
+    "message": "Añadir"
+  },
+  "options_list_filter": {
+    "message": "Filtrar..."
+  },
+  "options_list_sort": {
+    "message": "Orden"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "Aún no hay nombres de host."
+  },
+  "options_list_no_match": {
+    "message": "No hay nombres de host coincidentes."
+  },
+  "options_list_remove": {
+    "message": "Eliminar"
+  },
+  "options_list_error_empty": {
+    "message": "Introduce un nombre de host."
+  },
+  "options_list_error_invalid": {
+    "message": "Nombre de host no válido."
+  },
+  "options_list_error_duplicate": {
+    "message": "Este nombre de host ya está en la lista."
   }
 }

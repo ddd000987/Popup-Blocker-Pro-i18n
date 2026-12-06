@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "Правила та протоколи"
+  },
+  "options_list_placeholder": {
+    "message": "напр., example.com"
+  },
+  "options_list_add": {
+    "message": "Додати"
+  },
+  "options_list_filter": {
+    "message": "Фільтр..."
+  },
+  "options_list_sort": {
+    "message": "Порядок сортування"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "Імен хостів ще немає."
+  },
+  "options_list_no_match": {
+    "message": "Немає відповідних імен хостів."
+  },
+  "options_list_remove": {
+    "message": "Видалити"
+  },
+  "options_list_error_empty": {
+    "message": "Введіть ім'я хоста."
+  },
+  "options_list_error_invalid": {
+    "message": "Недійсне ім'я хоста."
+  },
+  "options_list_error_duplicate": {
+    "message": "Це ім'я хоста вже є у списку."
   }
 }

@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "Aturan dan protokol"
+  },
+  "options_list_placeholder": {
+    "message": "mis. example.com"
+  },
+  "options_list_add": {
+    "message": "Tambah"
+  },
+  "options_list_filter": {
+    "message": "Filter..."
+  },
+  "options_list_sort": {
+    "message": "Urutan penyortiran"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "Belum ada nama host."
+  },
+  "options_list_no_match": {
+    "message": "Tidak ada nama host yang cocok."
+  },
+  "options_list_remove": {
+    "message": "Hapus"
+  },
+  "options_list_error_empty": {
+    "message": "Masukkan nama host."
+  },
+  "options_list_error_invalid": {
+    "message": "Nama host tidak valid."
+  },
+  "options_list_error_duplicate": {
+    "message": "Nama host ini sudah ada di daftar."
   }
 }

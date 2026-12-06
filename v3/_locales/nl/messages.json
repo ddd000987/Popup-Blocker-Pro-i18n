@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "Regels en protocollen"
+  },
+  "options_list_placeholder": {
+    "message": "bijv. example.com"
+  },
+  "options_list_add": {
+    "message": "Toevoegen"
+  },
+  "options_list_filter": {
+    "message": "Filteren..."
+  },
+  "options_list_sort": {
+    "message": "Sorteervolgorde"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "Nog geen hostnamen."
+  },
+  "options_list_no_match": {
+    "message": "Geen overeenkomende hostnamen."
+  },
+  "options_list_remove": {
+    "message": "Verwijderen"
+  },
+  "options_list_error_empty": {
+    "message": "Voer een hostnaam in."
+  },
+  "options_list_error_invalid": {
+    "message": "Ongeldige hostnaam."
+  },
+  "options_list_error_duplicate": {
+    "message": "Deze hostnaam staat al in de lijst."
   }
 }

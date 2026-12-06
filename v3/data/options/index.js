@@ -15,8 +15,254 @@ const localize = () => {
   });
   // detailed descriptions, shown when hovering a setting
   [...document.querySelectorAll('[data-i18n-title]')].forEach(e => e.title = i18n.get(e.dataset.i18nTitle));
+  for (const editor of Object.values(editors)) {
+    editor.refreshText();
+  }
 };
 i18n.ready.then(localize);
+
+let statusTimer;
+const showStatus = () => {
+  const status = document.getElementById('status');
+  status.textContent = i18n.get('options_msg');
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => {
+    status.textContent = '';
+  }, 750);
+};
+
+// reusable whitelist editor
+const HOST_RE = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$/;
+
+const normalizeHost = str => str
+  .toLowerCase()
+  .replace('http://', '')
+  .replace('https://', '')
+  .split('/')[0]
+  .trim();
+
+let sortOrder = 'az';
+const editors = {};
+
+function createHostListEditor(container, key, {onSave, onSortChange}) {
+  let items = [];
+  let errorKey = '';
+
+  const addRow = document.createElement('div');
+  addRow.className = 'host-list-add';
+
+  const addInput = document.createElement('input');
+  addInput.type = 'text';
+  addInput.className = 'host-list-input';
+  addInput.autocomplete = 'off';
+  addInput.spellcheck = false;
+  addInput.dataset.i18n = 'options_list_placeholder';
+  addInput.dataset.i18nValue = 'placeholder';
+
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'host-list-add-btn';
+  addBtn.dataset.i18n = 'options_list_add';
+
+  addRow.append(addInput, addBtn);
+
+  const errorEl = document.createElement('div');
+  errorEl.className = 'host-list-error';
+  errorEl.setAttribute('role', 'alert');
+  errorEl.setAttribute('aria-live', 'polite');
+  errorEl.hidden = true;
+
+  const toolbar = document.createElement('div');
+  toolbar.className = 'host-list-toolbar';
+
+  const filterInput = document.createElement('input');
+  filterInput.type = 'search';
+  filterInput.className = 'host-list-filter';
+  filterInput.autocomplete = 'off';
+  filterInput.spellcheck = false;
+  filterInput.dataset.i18n = 'options_list_filter';
+  filterInput.dataset.i18nValue = 'placeholder';
+
+  const sortSelect = document.createElement('select');
+  sortSelect.className = 'host-list-sort';
+  sortSelect.dataset.i18n = 'options_list_sort';
+  sortSelect.dataset.i18nValue = 'aria-label';
+  sortSelect.dataset.i18nTitle = 'options_list_sort';
+
+  const optAz = document.createElement('option');
+  optAz.value = 'az';
+  optAz.dataset.i18n = 'options_list_sort_az';
+
+  const optZa = document.createElement('option');
+  optZa.value = 'za';
+  optZa.dataset.i18n = 'options_list_sort_za';
+
+  sortSelect.append(optAz, optZa);
+  toolbar.append(filterInput, sortSelect);
+
+  const listEl = document.createElement('ul');
+  listEl.className = 'host-list-rows';
+
+  container.append(addRow, errorEl, toolbar, listEl);
+
+  const setError = i18nKey => {
+    errorKey = i18nKey;
+    if (errorKey) {
+      errorEl.textContent = i18n.get(errorKey);
+      errorEl.hidden = false;
+      addInput.classList.add('invalid');
+    }
+    else {
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+      addInput.classList.remove('invalid');
+    }
+  };
+
+  const render = () => {
+    listEl.textContent = '';
+    if (items.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'host-list-empty';
+      li.textContent = i18n.get('options_list_empty');
+      listEl.append(li);
+      return;
+    }
+
+    const query = filterInput.value.trim().toLowerCase();
+    const dir = sortOrder === 'za' ? -1 : 1;
+    const visible = items
+      .map((host, index) => ({host, index}))
+      .filter(({host}) => !query || host.toLowerCase().includes(query))
+      .sort((a, b) => dir * a.host.localeCompare(b.host, undefined, {sensitivity: 'base'}));
+
+    if (visible.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'host-list-empty';
+      li.textContent = i18n.get('options_list_no_match');
+      listEl.append(li);
+      return;
+    }
+
+    const removeLabel = i18n.get('options_list_remove');
+    const frag = document.createDocumentFragment();
+    for (const {host, index} of visible) {
+      const li = document.createElement('li');
+      li.className = 'host-list-row';
+
+      const name = document.createElement('span');
+      name.className = 'host-list-name';
+      name.textContent = host;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'host-list-remove';
+      btn.textContent = '×';
+      btn.title = removeLabel;
+      btn.setAttribute('aria-label', `${removeLabel} ${host}`);
+      btn.addEventListener('click', () => {
+        items.splice(index, 1);
+        render();
+        onSave(key, [...items]);
+      });
+
+      li.append(name, btn);
+      frag.append(li);
+    }
+    listEl.append(frag);
+  };
+
+  const tryAdd = () => {
+    const host = normalizeHost(addInput.value);
+    if (!host) {
+      setError('options_list_error_empty');
+      addInput.focus();
+      return;
+    }
+    if (HOST_RE.test(host) === false) {
+      setError('options_list_error_invalid');
+      addInput.focus();
+      return;
+    }
+    if (items.some(h => h.toLowerCase() === host)) {
+      setError('options_list_error_duplicate');
+      addInput.focus();
+      return;
+    }
+    setError('');
+    items.push(host);
+    addInput.value = '';
+    render();
+    onSave(key, [...items]);
+  };
+
+  addBtn.addEventListener('click', tryAdd);
+  addInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      tryAdd();
+    }
+  });
+  addInput.addEventListener('input', () => {
+    if (errorKey) {
+      setError('');
+    }
+  });
+  filterInput.addEventListener('input', render);
+  sortSelect.addEventListener('change', () => onSortChange(sortSelect.value));
+
+  return {
+    setItems(list) {
+      items = Array.isArray(list) ? [...list] : [];
+      setError('');
+      filterInput.value = '';
+      render();
+    },
+    getItems() {
+      return [...items];
+    },
+    setSort(order) {
+      sortSelect.value = order;
+      render();
+    },
+    refreshText() {
+      if (errorKey) {
+        errorEl.textContent = i18n.get(errorKey);
+      }
+      render();
+    }
+  };
+}
+
+const saveListKey = (key, list) => {
+  config.set({[key]: list}).then(showStatus);
+};
+
+const changeSort = value => {
+  sortOrder = value === 'za' ? 'za' : 'az';
+  for (const editor of Object.values(editors)) {
+    editor.setSort(sortOrder);
+  }
+  config.set({'whitelist-sort': sortOrder});
+};
+
+for (const key of ['popup-hosts', 'top-hosts']) {
+  editors[key] = createHostListEditor(document.getElementById(key), key, {
+    onSave: saveListKey,
+    onSortChange: changeSort
+  });
+}
+// keep the editors in sync with changes made elsewhere (e.g. the "trust" button on a page)
+config.changed((changes, area) => {
+  for (const key of Object.keys(editors)) {
+    if (key in changes && changes[key].newValue && area === (config.synced.includes(key) ? 'sync' : 'local')) {
+      // skip echoes of this page's own saves
+      if (JSON.stringify(changes[key].newValue) !== JSON.stringify(editors[key].getItems())) {
+        editors[key].setItems(changes[key].newValue);
+      }
+    }
+  }
+});
 
 // languages (each one is displayed in its own language)
 for (const [locale, name] of Object.entries(i18n.locales)) {
@@ -41,7 +287,7 @@ async function restore(defaults = false) {
     'block-page-redirection', 'block-page-redirection-same-origin',
     'block-page-redirection-hostnames', 'block-automated-redirection',
     'top-hosts', 'protocols', 'silent', 'default-action',
-    'whitelist-mode', 'immediate-action', 'rules', 'placement', 'scope', 'width', 'locale'
+    'whitelist-mode', 'whitelist-sort', 'immediate-action', 'rules', 'placement', 'scope', 'width', 'locale'
   ]);
 
   document.getElementById('rules').value = JSON.stringify(prefs.rules, undefined, '  ');
@@ -58,8 +304,11 @@ async function restore(defaults = false) {
   document.getElementById('block-automated-redirection').checked = prefs['block-automated-redirection'];
   document.getElementById('block-page-redirection-hostnames').value =
     prefs['block-page-redirection-hostnames'].join(', ');
-  document.getElementById('popup-hosts').value = prefs['popup-hosts'].join(', ');
-  document.getElementById('top-hosts').value = prefs['top-hosts'].join(', ');
+  sortOrder = prefs['whitelist-sort'] === 'za' ? 'za' : 'az';
+  editors['popup-hosts'].setItems(prefs['popup-hosts']);
+  editors['popup-hosts'].setSort(sortOrder);
+  editors['top-hosts'].setItems(prefs['top-hosts']);
+  editors['top-hosts'].setSort(sortOrder);
   document.getElementById('protocols').value = prefs.protocols.join(', ');
   document.getElementById('silent').value = prefs.silent.join(', ');
   document.getElementById('default-action').value = prefs['default-action'];
@@ -121,13 +370,14 @@ async function save() {
     'block-page-redirection-same-origin': document.getElementById('block-page-redirection-same-origin').checked,
     'block-automated-redirection': document.getElementById('block-automated-redirection').checked,
     'block-page-redirection-hostnames': prepare(document.getElementById('block-page-redirection-hostnames').value),
-    'popup-hosts': prepare(document.getElementById('popup-hosts').value),
-    'top-hosts': prepare(document.getElementById('top-hosts').value),
+    'popup-hosts': editors['popup-hosts'].getItems(),
+    'top-hosts': editors['top-hosts'].getItems(),
     'silent': prepare(document.getElementById('silent').value),
     'protocols': document.getElementById('protocols').value
       .split(/\s*,\s*/).filter(s => s && s.endsWith(':')),
     'default-action': document.getElementById('default-action').value,
     'whitelist-mode': document.getElementById('whitelist-mode').value,
+    'whitelist-sort': sortOrder,
     'immediate-action': document.getElementById('immediate-action').checked,
     'placement': document.getElementById('placement').value,
     'scope': scopes,
@@ -152,15 +402,13 @@ async function save() {
       await i18n.ready;
       localize();
     }
-    const status = document.getElementById('status');
-    status.textContent = i18n.get('options_msg');
+    showStatus();
     restore();
-    setTimeout(() => {
-      status.textContent = '';
-      if (orules) {
+    if (orules) {
+      setTimeout(() => {
         document.getElementById('rules').value = orules;
-      }
-    }, 750);
+      }, 750);
+    }
   });
 }
 

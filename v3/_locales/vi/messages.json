@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "Quy tắc và giao thức"
+  },
+  "options_list_placeholder": {
+    "message": "ví dụ: example.com"
+  },
+  "options_list_add": {
+    "message": "Thêm"
+  },
+  "options_list_filter": {
+    "message": "Lọc..."
+  },
+  "options_list_sort": {
+    "message": "Thứ tự sắp xếp"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "Chưa có tên máy chủ nào."
+  },
+  "options_list_no_match": {
+    "message": "Không có tên máy chủ nào khớp."
+  },
+  "options_list_remove": {
+    "message": "Xóa"
+  },
+  "options_list_error_empty": {
+    "message": "Vui lòng nhập tên máy chủ."
+  },
+  "options_list_error_invalid": {
+    "message": "Tên máy chủ không hợp lệ."
+  },
+  "options_list_error_duplicate": {
+    "message": "Tên máy chủ này đã có trong danh sách."
   }
 }

@@ -415,5 +415,41 @@
   },
   "options_section_rules": {
     "message": "Kurallar ve protokoller"
+  },
+  "options_list_placeholder": {
+    "message": "örn. example.com"
+  },
+  "options_list_add": {
+    "message": "Ekle"
+  },
+  "options_list_filter": {
+    "message": "Filtrele..."
+  },
+  "options_list_sort": {
+    "message": "Sıralama düzeni"
+  },
+  "options_list_sort_az": {
+    "message": "A → Z"
+  },
+  "options_list_sort_za": {
+    "message": "Z → A"
+  },
+  "options_list_empty": {
+    "message": "Henüz ana bilgisayar adı yok."
+  },
+  "options_list_no_match": {
+    "message": "Eşleşen ana bilgisayar adı yok."
+  },
+  "options_list_remove": {
+    "message": "Kaldır"
+  },
+  "options_list_error_empty": {
+    "message": "Lütfen bir ana bilgisayar adı girin."
+  },
+  "options_list_error_invalid": {
+    "message": "Geçersiz ana bilgisayar adı."
+  },
+  "options_list_error_duplicate": {
+    "message": "Bu ana bilgisayar adı zaten listede."
   }
 }
