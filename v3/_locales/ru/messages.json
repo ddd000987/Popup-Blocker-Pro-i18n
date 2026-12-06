@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Синхронизировать этот параметр"
   },
-  "options_support": {
-    "message": "Поддержать разработку"
-  },
   "options_import": {
     "message": "Импорт настроек"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Настройки сохранены"
-  },
-  "options_review": {
-    "message": "Обзор на YouTube"
-  },
-  "options_page": {
-    "message": "Страница FAQ"
   },
   "options_t_1": {
     "message": "список имён хостов через запятую (например: www.google.com, www.yahoo.com)"

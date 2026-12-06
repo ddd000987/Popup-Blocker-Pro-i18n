@@ -176,20 +176,11 @@
    "options_msg": {
       "message": "Las opciones están guardadas"
    },
-   "options_page": {
-      "message": "Página de preguntas frecuentes"
-   },
    "options_reset": {
       "message": "Restablecer a los valores predeterminados"
    },
-   "options_review": {
-      "message": "Reseña de YouTube"
-   },
    "options_save": {
       "message": "Guardar Opciones"
-   },
-   "options_support": {
-      "message": "Apoyar el Desarrollo"
    },
    "options_sync": {
       "message": "Sincronizar estas Preferencias"

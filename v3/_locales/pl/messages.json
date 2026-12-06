@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Synchronizuj tę preferencję"
   },
-  "options_support": {
-    "message": "Wesprzyj rozwój"
-  },
   "options_import": {
     "message": "Importuj preferencje"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Opcje zostały zapisane"
-  },
-  "options_review": {
-    "message": "Recenzja YouTube"
-  },
-  "options_page": {
-    "message": "Strona FAQ"
   },
   "options_t_1": {
     "message": "lista nazw hostów oddzielonych przecinkami (np.: www.google.com, www.yahoo.com)"

@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "同步此偏好设置"
   },
-  "options_support": {
-    "message": "支持开发"
-  },
   "options_import": {
     "message": "导入偏好设置"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "选项已保存"
-  },
-  "options_review": {
-    "message": "YouTube 评价"
-  },
-  "options_page": {
-    "message": "常见问题页面"
   },
   "options_t_1": {
     "message": "以逗号分隔的主机名列表（例如：www.google.com, www.yahoo.com）"

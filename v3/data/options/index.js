@@ -217,21 +217,8 @@ document.getElementById('import').addEventListener('click', () => {
     }
   }
 });
-// the original project's FAQ still documents every setting; donations go to the original author
+// the original project's FAQ still documents every setting
 const faq = 'https://webextension.org/listing/popup-blocker.html';
-
-// support
-document.getElementById('support').addEventListener('click', () => chrome.tabs.create({
-  url: faq + '?rd=donate'
-}));
-// review
-document.getElementById('review').addEventListener('click', () => chrome.tabs.create({
-  url: 'https://www.youtube.com/watch?v=Jp-RaiTHzCQ'
-}));
-// FAQs Page
-document.getElementById('page').addEventListener('click', () => chrome.tabs.create({
-  url: faq
-}));
 
 // version
 document.getElementById('version').textContent = 'v' + chrome.runtime.getManifest().version;

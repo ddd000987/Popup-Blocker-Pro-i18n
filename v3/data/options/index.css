@@ -266,9 +266,6 @@ a:hover {
   gap: 8px;
   padding: 12px 20px;
 }
-.spacer {
-  flex: 1;
-}
 
 /* footnotes */
 #notes {
@@ -311,8 +308,3 @@ a:hover {
   }
 }
 
-@supports (-webkit-hyphens: none) and (not (-moz-appearance: none)) {
-  #support {
-    display: none;
-  }
-}

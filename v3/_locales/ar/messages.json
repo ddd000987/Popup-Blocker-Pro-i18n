@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "مزامنة هذا الإعداد"
   },
-  "options_support": {
-    "message": "دعم التطوير"
-  },
   "options_import": {
     "message": "استيراد الإعدادات"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "تم حفظ الإعدادات"
-  },
-  "options_review": {
-    "message": "مراجعة على يوتيوب"
-  },
-  "options_page": {
-    "message": "صفحة الأسئلة الشائعة"
   },
   "options_t_1": {
     "message": "قائمة أسماء المضيفين مفصولة بفواصل (مثال: www.google.com, www.yahoo.com)"

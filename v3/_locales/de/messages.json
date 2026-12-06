@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Diese Einstellung synchronisieren"
   },
-  "options_support": {
-    "message": "Entwicklung unterstützen"
-  },
   "options_import": {
     "message": "Einstellungen importieren"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Optionen sind gespeichert"
-  },
-  "options_review": {
-    "message": "YouTube-Bewertung"
-  },
-  "options_page": {
-    "message": "FAQ-Seite"
   },
   "options_t_1": {
     "message": "kommagetrennte Liste von Hostnamen (z. B.: www.google.com, www.yahoo.com)"

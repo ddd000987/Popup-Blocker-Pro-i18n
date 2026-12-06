@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Đồng bộ hóa tùy chọn này"
   },
-  "options_support": {
-    "message": "Hỗ trợ phát triển"
-  },
   "options_import": {
     "message": "Nhập tùy chọn"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Đã lưu tùy chọn"
-  },
-  "options_review": {
-    "message": "Đánh giá trên YouTube"
-  },
-  "options_page": {
-    "message": "Trang Câu hỏi thường gặp"
   },
   "options_t_1": {
     "message": "danh sách tên máy chủ phân tách bằng dấu phẩy (ví dụ: www.google.com, www.yahoo.com)"

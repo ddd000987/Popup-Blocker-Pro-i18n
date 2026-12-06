@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Bu tercihi eşitle"
   },
-  "options_support": {
-    "message": "Geliştirme Desteği"
-  },
   "options_import": {
     "message": "İçe Aktarma Tercihleri"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Ayarlar kaydedildi"
-  },
-  "options_review": {
-    "message": "YouTube İncelemesi"
-  },
-  "options_page": {
-    "message": "SSS Sayfası"
   },
   "options_t_1": {
     "message": "virgülle ayrılmış sunucu adları listesi (örnek: www.google.com, www.yahoo.com)"

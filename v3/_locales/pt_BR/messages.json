@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Sincronizar esta preferência"
   },
-  "options_support": {
-    "message": "Apoie o desenvolvimento"
-  },
   "options_import": {
     "message": "Importar preferências"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "As opções foram salvas"
-  },
-  "options_review": {
-    "message": "Avaliação no YouTube"
-  },
-  "options_page": {
-    "message": "Página de Perguntas Frequentes"
   },
   "options_t_1": {
     "message": "Lista de nomes de servidores separados por vírgulas (ex.: www.google.com, www.yahoo.com)"

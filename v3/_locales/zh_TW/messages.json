@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "同步此偏好設定"
   },
-  "options_support": {
-    "message": "支持開發"
-  },
   "options_import": {
     "message": "匯入偏好設定"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "設定已儲存"
-  },
-  "options_review": {
-    "message": "YouTube 評論"
-  },
-  "options_page": {
-    "message": "常見問題頁面"
   },
   "options_t_1": {
     "message": "以逗號分隔的主機名稱清單（例如：www.google.com, www.yahoo.com）"

@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Sinkronkan Preferensi ini"
   },
-  "options_support": {
-    "message": "Dukung Pengembangan"
-  },
   "options_import": {
     "message": "Impor Preferensi"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Opsi telah disimpan"
-  },
-  "options_review": {
-    "message": "Ulasan YouTube"
-  },
-  "options_page": {
-    "message": "Halaman FAQ"
   },
   "options_t_1": {
     "message": "daftar nama host yang dipisahkan koma (mis.: www.google.com, www.yahoo.com)"

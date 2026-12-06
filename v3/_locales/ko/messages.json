@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "이 환경설정 동기화"
   },
-  "options_support": {
-    "message": "개발 지원"
-  },
   "options_import": {
     "message": "환경설정 가져오기"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "옵션이 저장되었습니다"
-  },
-  "options_review": {
-    "message": "YouTube 리뷰"
-  },
-  "options_page": {
-    "message": "FAQ 페이지"
   },
   "options_t_1": {
     "message": "쉼표로 구분된 호스트 이름 목록(예: www.google.com, www.yahoo.com)"

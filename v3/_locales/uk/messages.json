@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Синхронізувати цей параметр"
   },
-  "options_support": {
-    "message": "Підтримати розробку"
-  },
   "options_import": {
     "message": "Імпорт налаштувань"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Налаштування збережено"
-  },
-  "options_review": {
-    "message": "Огляд на YouTube"
-  },
-  "options_page": {
-    "message": "Сторінка FAQ"
   },
   "options_t_1": {
     "message": "список імен хостів через кому (напр.: www.google.com, www.yahoo.com)"

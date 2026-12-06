@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Deze voorkeur synchroniseren"
   },
-  "options_support": {
-    "message": "Ontwikkeling ondersteunen"
-  },
   "options_import": {
     "message": "Voorkeuren importeren"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Opties zijn opgeslagen"
-  },
-  "options_review": {
-    "message": "YouTube-recensie"
-  },
-  "options_page": {
-    "message": "FAQ-pagina"
   },
   "options_t_1": {
     "message": "komma-gescheiden lijst met hostnamen (bijv.: www.google.com, www.yahoo.com)"

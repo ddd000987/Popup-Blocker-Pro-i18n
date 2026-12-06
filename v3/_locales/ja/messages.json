@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "この設定を同期する"
   },
-  "options_support": {
-    "message": "開発を支援する"
-  },
   "options_import": {
     "message": "設定をインポート"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "オプションは保存されました"
-  },
-  "options_review": {
-    "message": "YouTube レビュー"
-  },
-  "options_page": {
-    "message": "FAQ ページ"
   },
   "options_t_1": {
     "message": "ホスト名のカンマ区切りリスト（例：www.google.com, www.yahoo.com）"

@@ -152,9 +152,6 @@
   "options_sync": {
     "message": "Synchroniser cette préférence"
   },
-  "options_support": {
-    "message": "Soutenir le développement"
-  },
   "options_import": {
     "message": "Importer vos préférences"
   },
@@ -169,12 +166,6 @@
   },
   "options_msg": {
     "message": "Les modifications ont été enregistrées"
-  },
-  "options_review": {
-    "message": "Critique sur YouTube"
-  },
-  "options_page": {
-    "message": "Page des FAQ"
   },
   "options_t_1": {
     "message": "Liste de domaines séparés par des virgules (par exemple: www.google.com, www.yahoo.com)"
