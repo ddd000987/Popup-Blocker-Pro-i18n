@@ -16,8 +16,12 @@ Popup Blocker Pro i18n is an unofficial fork of [Popup Blocker (strict)](https:/
 | Options page | One long list of settings | Basic settings first; advanced settings in a section that opens on click. New look with dark mode and a narrow-window layout, and Save always within reach at the bottom |
 | Help for settings | Short labels only | Hover any setting on the options page to see what it does, in every bundled language |
 | "Mute notifications on these hostnames" | Has no effect (the check was removed in upstream commit `1cfbf2e`) | Works again: popups on listed pages are still blocked, but no notification is shown |
+| Allow lists on the options page | Plain text boxes | A list editor: add with validation, remove, filter and sort (A → Z or Z → A); changes are saved right away |
+| "trust" button of the notification | Adds the exact hostname | The second click offers "Only www.example.com" or "Whole example.com" (the domain and all its subdomains) |
+| Allow-list matching | Two-way: an entry such as `a.example.com` also allowed its parent `example.com` | One-way: an entry covers itself and its subdomains, never its parent domains |
 | Close button of the notification | Always in English | Translated |
 | Pages opened by the extension | The author's website on install, after updates and on uninstall | None |
+| FAQ, review and donation buttons on the options page | Present | Removed (the links next to each setting still lead to the original FAQ) |
 | Icon | Blue | Green, same shape, so it is not mistaken for the original |
 
 Details:
@@ -28,7 +32,7 @@ Details:
 - **Right-to-left.** In Arabic the pages are mirrored, while addresses, hostname lists and code keep left-to-right text.
 - **Muted hostnames.** Matching uses the page's exact hostname, the same as before the upstream regression. Rules and the default action still run on those pages.
 
-This fork is based on upstream commit [`c680634`](https://github.com/schomery/popup-blocker/commit/c680634) (version 0.9.2); its own version numbers start at 1.0.0. Only the Manifest V3 version in [`v3/`](v3) has been changed; [`v2/`](v2) is the original legacy version, left as is.
+This fork is based on upstream commit [`c680634`](https://github.com/schomery/popup-blocker/commit/c680634) (version 0.9.2); its own version numbers start at 1.0.0. Only the Manifest V3 version in [`v3/`](v3) has been developed further; [`v2/`](v2) is the original legacy version, changed only so that it no longer opens pages by itself.
 
 ---
 
@@ -53,7 +57,7 @@ Popup Blocker Pro i18n stops websites from opening new windows and tabs. Most po
 | deny | Discard the request | Alt + Shift + D |
 | background | Open the address in a background tab | Alt + Shift + B |
 | redirect | Open the address in the current tab instead | Alt + Shift + R |
-| trust | Add the site to the allow list (click twice to confirm) | Alt + Shift + T |
+| trust | Add the site to the allow list. The second click confirms; when the site has a parent domain, choose "Only" the hostname or the "Whole" domain | Alt + Shift + T |
 
 On macOS the shortcuts use Control + Option. You can also assign browser-wide shortcuts (in `chrome://extensions/shortcuts`) that allow, deny, background, redirect or focus the last request in the current tab.
 
@@ -114,7 +118,7 @@ The original project collects translations on [Transifex](https://explore.transi
 
 ### Links
 
-These pages belong to the original project. The "FAQs Page" button and the links next to the settings lead to the original FAQ, which still describes every setting. Unlike the original, this fork never opens a page by itself (not on install, after updates or on uninstall).
+These pages belong to the original project. The links next to the settings lead to the original FAQ, which still describes every setting. Unlike the original, this fork has no FAQ, review or donation buttons on the options page and never opens a page by itself (not on install, after updates or on uninstall).
 
 - FAQ: https://webextension.org/listing/popup-blocker.html
 - Test page: https://webbrowsertools.com/popup-blocker/
