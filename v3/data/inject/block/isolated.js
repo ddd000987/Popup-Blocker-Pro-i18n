@@ -308,7 +308,8 @@ blocker.policy = request => {
         // white-list matching
         if (hostname) {
           for (const h of configs['popup-hosts']) {
-            if (h.endsWith('.' + hostname) || hostname.endsWith('.' + h) || hostname === h) {
+            // one-way: an entry covers itself and its subdomains, never its parent domains
+            if (hostname === h || hostname.endsWith('.' + h)) {
               block = false;
             }
           }
