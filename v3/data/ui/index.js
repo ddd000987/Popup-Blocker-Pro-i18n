@@ -70,6 +70,7 @@ function Timer(callback, delay, ...args) {
 }
 
 function remove(div, url) {
+  clearTimeout(div.trustTimeout);
   delete urls[url || div.dataset.url];
   const e = div.previousElementSibling?.closest('.ppblocker-div') ||
     div.nextElementSibling?.closest('.ppblocker-div');
@@ -90,6 +91,37 @@ function remove(div, url) {
   }
 }
 
+const formatTrust = (key, value, fallback) => {
+  const raw = (i18n.messages || i18n.fallback)
+    ? i18n.get(key)
+    : chrome.i18n.getMessage(key, [value]);
+  if (!raw) {
+    return fallback.replace('$1', () => value);
+  }
+  return raw.includes('$1') ? raw.replace('$1', () => value) : raw;
+};
+
+const revertTrust = div => {
+  clearTimeout(div.trustTimeout);
+  const hostBtn = div.querySelector('[data-cmd="white-list"][data-scope="host"]');
+  const domainBtn = div.querySelector('[data-cmd="white-list"][data-scope="domain"]');
+  if (hostBtn) {
+    hostBtn.confirm = false;
+    hostBtn.value = i18n.get('ui_button_trust_value');
+    hostBtn.title = i18n.get('ui_button_trust');
+  }
+  if (domainBtn) {
+    domainBtn.hidden = true;
+  }
+  div.classList.remove('trust-choice');
+  requestSize();
+};
+
+const scheduleTrustRevert = div => {
+  clearTimeout(div.trustTimeout);
+  div.trustTimeout = setTimeout(() => revertTrust(div), 3000);
+};
+
 function onClick(e) {
   const target = e.target;
   const cmd = target.dataset.cmd;
@@ -108,25 +140,36 @@ function onClick(e) {
 
         // https://github.com/schomery/popup-blocker/issues/90
         if (cmd === 'white-list') {
-          clearTimeout(target.timeout);
-          if (target.confirm) {
+          const hostBtn = div.querySelector('[data-cmd="white-list"][data-scope="host"]');
+          const domainBtn = div.querySelector('[data-cmd="white-list"][data-scope="domain"]');
+          clearTimeout(div.trustTimeout);
+          if (hostBtn.confirm) {
+            msg.scope = target.dataset.scope === 'domain' ? 'domain' : 'host';
             chrome.runtime.sendMessage(msg);
             msg.cmd = 'popup-accepted';
             chrome.runtime.sendMessage(msg);
 
-            target.confirm = false;
-            target.value = i18n.get('ui_button_trust_value');
-            requestSize();
+            revertTrust(div);
           }
           else {
-            target.confirm = true;
+            hostBtn.confirm = true;
+            const trustHost = div.dataset.trustHost;
+            const trustDomain = div.dataset.trustDomain;
 
-            target.timeout = setTimeout(() => {
-              target.confirm = false;
-              target.value = i18n.get('ui_button_trust_value');
-              requestSize();
-            }, 3000);
-            target.value = i18n.get('ui_button_trust_confirm');
+            if (trustDomain && trustHost && domainBtn) {
+              div.classList.add('trust-choice');
+              hostBtn.value = formatTrust('ui_button_trust_host', trustHost, 'Only $1');
+              hostBtn.title = hostBtn.value;
+              domainBtn.value = formatTrust('ui_button_trust_domain', trustDomain, 'Whole $1');
+              domainBtn.title = i18n.get('ui_button_trust_domain_title') ||
+                'Trust this domain and all its subdomains';
+              domainBtn.hidden = false;
+            }
+            else {
+              hostBtn.value = i18n.get('ui_button_trust_confirm');
+            }
+
+            scheduleTrustRevert(div);
             requestSize();
 
             return;
@@ -196,6 +239,10 @@ const onPopupRequest = async request => {
     const page = request.href.startsWith('http') || request.href.startsWith('ftp');
     div.dataset.page = page;
     div.dataset.hostname = request.hostname;
+    if (request.trust) {
+      div.dataset.trustHost = request.trust.host || '';
+      div.dataset.trustDomain = request.trust.domain || '';
+    }
 
     const a = clone.querySelector('[data-id=info]');
     a.onclick = e => e.preventDefault();
@@ -310,6 +357,17 @@ const onPopupRequest = async request => {
       div.dataset.hover = false;
       urls[tag].timer.resume();
     });
+    const trustGroup = div.querySelector('.trust');
+    if (trustGroup) {
+      const keepTrustOpen = () => {
+        const hostBtn = div.querySelector('[data-cmd="white-list"][data-scope="host"]');
+        if (hostBtn && hostBtn.confirm) {
+          scheduleTrustRevert(div);
+        }
+      };
+      trustGroup.addEventListener('mouseenter', keepTrustOpen);
+      trustGroup.addEventListener('focusin', keepTrustOpen);
+    }
     // remove old entries
     const keys = Object.keys(urls);
     if (keys.length > prefs.numbers) {

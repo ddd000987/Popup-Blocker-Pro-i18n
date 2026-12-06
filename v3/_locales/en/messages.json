@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "Click to Confirm"
   },
+  "ui_button_trust_host": {
+    "message": "Only $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "Whole $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "Trust this domain and all its subdomains"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n is globally enabled, but not active in this tab—likely because it's an internal page, out of scope page or still loading."
   },

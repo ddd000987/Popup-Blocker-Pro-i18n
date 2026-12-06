@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "Підтвердити"
   },
+  "ui_button_trust_host": {
+    "message": "Лише $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "Увесь $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "Довіряти цьому домену та всім його субдоменам"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n глобально увімкнено, але не активний у цій вкладці — ймовірно, це внутрішня сторінка, сторінка поза областю дії або вона ще завантажується."
   },

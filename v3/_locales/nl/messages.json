@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "Bevestigen"
   },
+  "ui_button_trust_host": {
+    "message": "Alleen $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "Heel $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "Dit domein en alle subdomeinen ervan vertrouwen"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n is globaal ingeschakeld, maar niet actief in dit tabblad—waarschijnlijk omdat het een interne pagina, buiten-bereikpagina is of nog laadt."
   },

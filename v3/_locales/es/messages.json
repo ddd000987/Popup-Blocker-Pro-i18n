@@ -278,6 +278,15 @@
    "ui_button_trust_confirm": {
       "message": "Haz Clic para Confirmar"
    },
+   "ui_button_trust_host": {
+      "message": "Solo $1"
+   },
+   "ui_button_trust_domain": {
+      "message": "Todo $1"
+   },
+   "ui_button_trust_domain_title": {
+      "message": "Confiar en este dominio y en todos sus subdominios"
+   },
    "ui_button_trust_value": {
       "message": "confiar"
    },

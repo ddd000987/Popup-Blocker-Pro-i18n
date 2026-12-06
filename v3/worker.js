@@ -1,9 +1,10 @@
-/* global config, i18n */
+/* global config, i18n, tldjs */
 
 if (typeof importScripts !== 'undefined') {
   self.importScripts('config.js');
   self.importScripts('i18n.js');
   self.importScripts('badge.js');
+  self.importScripts('data/popup/tld.js');
 }
 
 /* enable or disable the blocker */
@@ -141,7 +142,7 @@ chrome.runtime.onMessage.addListener((request, sender, response) => {
     // "Display Notifications" only controls visibility. The request pipeline
     // (rules, default-action, last-request shortcuts) must always run; when
     // notifications are hidden we keep injecting the interface but invisible
-    config.get(['issue', 'silent', 'placement', 'width']).then(prefs => {
+    config.get(['issue', 'silent', 'placement', 'width', 'whitelist-mode']).then(prefs => {
       // "silent" hostnames hide the interface on their pages, as if "Display Notifications" is off
       try {
         prefs.muted = prefs.silent.includes(new URL(sender.tab.url).hostname);
@@ -150,6 +151,24 @@ chrome.runtime.onMessage.addListener((request, sender, response) => {
         prefs.muted = false;
       }
       request.frameId = sender.frameId;
+      let trust = null;
+      try {
+        const raw = prefs['whitelist-mode'] === 'popup-hosts' ? request.href : sender.tab?.url;
+        if (raw) {
+          const u = new URL(raw);
+          const ok = prefs['whitelist-mode'] !== 'popup-hosts' ||
+            ['http:', 'https:', 'ftp:'].includes(u.protocol);
+          if (ok && u.hostname) {
+            const d = tldjs.getDomain(u.hostname);
+            trust = {
+              host: u.hostname,
+              domain: d && d !== u.hostname ? d : null
+            };
+          }
+        }
+      }
+      catch (e) {}
+      request.trust = trust;
       chrome.tabs.sendMessage(sender.tab.id, request, response => {
         chrome.runtime.lastError;
         // iframe is not present or it is not loaded yet
@@ -319,7 +338,12 @@ chrome.runtime.onMessage.addListener((request, sender, response) => {
       const mode = prefs['whitelist-mode'];
 
       const {hostname} = new URL(mode === 'popup-hosts' ? request.url : request.parent);
-      prefs[mode].push(hostname);
+      const entry = request.scope === 'domain' ? (tldjs.getDomain(hostname) || hostname) : hostname;
+      if (request.scope === 'domain') {
+        const suffix = '.' + entry.toLowerCase();
+        prefs[mode] = prefs[mode].filter(h => !h.toLowerCase().endsWith(suffix));
+      }
+      prefs[mode].push(entry);
       prefs[mode] = prefs[mode].filter((h, i, l) => l.indexOf(h) === i);
       config.set({
         [mode]: prefs[mode]

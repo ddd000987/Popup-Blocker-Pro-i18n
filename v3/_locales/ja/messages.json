@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "クリックで確認"
   },
+  "ui_button_trust_host": {
+    "message": "$1 のみ"
+  },
+  "ui_button_trust_domain": {
+    "message": "$1 全体"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "このドメインとすべてのサブドメインを信頼する"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n はグローバルで有効ですが、このタブでは動作していません。内部ページ、適用範囲外のページ、または読み込み中の可能性があります。"
   },

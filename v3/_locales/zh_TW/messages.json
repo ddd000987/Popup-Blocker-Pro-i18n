@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "按一下確認"
   },
+  "ui_button_trust_host": {
+    "message": "只信任 $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "信任整個 $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "信任這個網域及其所有子網域"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n 已全域啟用，但未在此分頁生效，可能是因為這是內部頁面、超出保護範圍的頁面，或仍在載入中。"
   },

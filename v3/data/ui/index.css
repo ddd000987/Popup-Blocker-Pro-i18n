@@ -62,15 +62,41 @@ input[type=button][data-default=true] {
 }
 .ppblocker-div > div {
   display: grid;
-  grid-template-columns: 1fr min-content;
+  grid-template-columns: minmax(0, 1fr) min-content;
+  gap: var(--gap);
 }
 .ppblocker-div > div > div {
   display: flex;
   gap: 1px;
   background-color: var(--bd);
 }
-.ppblocker-div > div > input[type=button]:first-of-type {
+.ppblocker-div .trust {
+  display: flex;
   justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+}
+.ppblocker-div .trust input[type=button] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ppblocker-div .trust input[type=button][hidden] {
+  display: none;
+}
+.ppblocker-div.trust-choice > div {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ppblocker-div.trust-choice > div > div {
+  justify-self: end;
+}
+.ppblocker-div.trust-choice .trust {
+  flex-wrap: wrap;
+  gap: 1px;
+  background-color: var(--bd);
 }
 .ppblocker-div > p {
   white-space: nowrap;
@@ -102,6 +128,7 @@ input[type=button][data-default=true] {
   grid-template-columns: repeat(3, min-content);
   justify-content: end;
 }
+.ppblocker-div:not([data-page=true]) .trust,
 .ppblocker-div:not([data-page=true]) [data-cmd="white-list"],
 .ppblocker-div:not([data-page=true]) [data-cmd="popup-redirect"],
 .ppblocker-div:not([data-page=true]) [data-cmd="open-tab"] {

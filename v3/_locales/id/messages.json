@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "Konfirmasi"
   },
+  "ui_button_trust_host": {
+    "message": "Hanya $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "Seluruh $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "Percayai domain ini dan semua subdomainnya"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n diaktifkan secara global, tetapi tidak aktif di tab ini—kemungkinan karena ini halaman internal, halaman di luar cakupan, atau masih dimuat."
   },

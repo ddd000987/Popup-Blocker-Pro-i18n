@@ -11,7 +11,10 @@
     <div class="ppblocker-div" data-badge=1 data-page=true tabindex="-1">
       <a data-id="info"></a>
       <div>
-        <input type="button" value="trust" data-i18n="ui_button_trust" data-cmd="white-list" accesskey="t">
+        <span class="trust">
+          <input type="button" value="trust" data-i18n="ui_button_trust" data-cmd="white-list" data-scope="host" accesskey="t">
+          <input type="button" value="" data-cmd="white-list" data-scope="domain" accesskey="w" hidden>
+        </span>
         <div>
           <input type="button" class="sgyp" value="deny" data-i18n="ui_button_deny" data-cmd="popup-denied" accesskey="d">
           <input type="button" class="sgyp" value="background" data-i18n="ui_button_background" data-cmd="open-tab" accesskey="b">

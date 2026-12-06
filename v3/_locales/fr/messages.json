@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "Cliquer pour confirmer"
   },
+  "ui_button_trust_host": {
+    "message": "Seulement $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "Tout $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "Faire confiance à ce domaine et à tous ses sous-domaines"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n est actif sur tout le navigateur, mais pas sur cet onglet—probablement parce que c'est une page interne, une page hors du champ d'application ou qu'elle est en train de charger."
   },

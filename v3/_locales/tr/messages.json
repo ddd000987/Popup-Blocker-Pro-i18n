@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "Onaylamak için Tıkla"
   },
+  "ui_button_trust_host": {
+    "message": "Yalnızca $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "Tüm $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "Bu alan adına ve tüm alt alan adlarına güven"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n genel olarak etkin, ancak bu sekmede etkin değil. Bunun nedeni sayfanın dahili bir sayfa olması, kapsam dışında kalması veya hâlâ yükleniyor olması olabilir."
   },

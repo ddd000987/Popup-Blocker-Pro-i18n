@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "انقر للتأكيد"
   },
+  "ui_button_trust_host": {
+    "message": "$1 فقط"
+  },
+  "ui_button_trust_domain": {
+    "message": "كل $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "الوثوق بهذا النطاق وجميع نطاقاته الفرعية"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n مفعّل عالميًا، لكنه غير نشط في علامة التبويب هذه—ربما لأنها صفحة داخلية، أو خارج النطاق، أو لا تزال قيد التحميل."
   },

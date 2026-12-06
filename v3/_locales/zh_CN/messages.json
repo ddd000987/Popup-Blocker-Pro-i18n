@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "点击确认"
   },
+  "ui_button_trust_host": {
+    "message": "仅信任 $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "信任整个 $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "信任此域名及其所有子域名"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n 已全局启用，但在此标签页中处于非活动状态——可能是因为这是内部页面、超出范围的页面或仍在加载中。"
   },

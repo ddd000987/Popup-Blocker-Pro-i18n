@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "Potwierdź"
   },
+  "ui_button_trust_host": {
+    "message": "Tylko $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "Cała $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "Zaufaj tej domenie i wszystkim jej subdomenom"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n jest włączony globalnie, ale nieaktywny w tej karcie—prawdopodobnie dlatego, że jest to strona wewnętrzna, strona poza zakresem lub wciąż się ładuje."
   },

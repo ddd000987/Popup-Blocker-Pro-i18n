@@ -215,6 +215,15 @@
   "ui_button_trust_confirm": {
     "message": "Nhấp để xác nhận"
   },
+  "ui_button_trust_host": {
+    "message": "Chỉ $1"
+  },
+  "ui_button_trust_domain": {
+    "message": "Toàn bộ $1"
+  },
+  "ui_button_trust_domain_title": {
+    "message": "Tin cậy miền này và tất cả các tên miền phụ của nó"
+  },
   "bg_msg_state_0": {
     "message": "Popup Blocker Pro i18n được bật trên toàn cục, nhưng không hoạt động trong thẻ này — có thể vì đây là trang nội bộ, trang ngoài phạm vi hoặc vẫn đang tải."
   },
